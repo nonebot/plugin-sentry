@@ -1,3 +1,4 @@
+from logging import ERROR
 from typing import Any, Optional
 
 from nonebot import get_driver
@@ -14,8 +15,9 @@ driver = get_driver()
 class Config(BaseModel):
     sentry_dsn: Optional[str] = None
     sentry_environment: str = driver.env
+    sentry_data_collection: Optional[dict[str, Any]] = None
     sentry_integrations: list[Integration] = Field(
-        default_factory=lambda: [LoguruIntegration()]
+        default_factory=lambda: [LoguruIntegration(level=None, event_level=ERROR)]
     )
 
     # [FIXED] https://github.com/getsentry/sentry-python/issues/653
@@ -35,12 +37,3 @@ class Config(BaseModel):
         return {
             key: value for key, value in values.items() if key.startswith("sentry_")
         }
-
-    # [FIXED] https://github.com/getsentry/sentry-python/pull/2671
-    # LoguruIntegration is auto enabled by sentry_sdk now
-    # @field_validator("sentry_integrations", mode="after")
-    # def validate_integrations(cls, v: list[Integration]):
-    #     ids = {i.identifier for i in v}
-    #     if LoguruIntegration.identifier not in ids:
-    #         v.append(LoguruIntegration())
-    #     return v
