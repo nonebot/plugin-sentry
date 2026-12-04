@@ -3,7 +3,7 @@ from nonebot.compat import model_dump
 from nonebot.plugin import PluginMetadata
 from nonebot import logger, get_driver, get_plugin_config
 
-from .config import SENTRY_SDK_V3, Config
+from .config import Config
 
 __plugin_meta__ = PluginMetadata(
     name="Sentry日志监控",
@@ -23,28 +23,6 @@ def init_sentry(config: Config):
     sentry_config = {key[7:]: value for key, value in model_dump(config).items()}
     if config.sentry_data_collection is None:
         sentry_config.pop("data_collection")
-    if SENTRY_SDK_V3:
-        # SDK 3 collects additional data by default. Keep collection limited
-        # unless the user supplies an explicit policy.
-        user_headers = ["forwarded", "-ip", "remote-", "via", "-user"]
-        sentry_config.setdefault(
-            "data_collection",
-            {
-                "user_info": False,
-                "http_bodies": [],
-                "graphql": {"document": False, "variables": False},
-                "gen_ai": {"inputs": False, "outputs": False},
-                "mcp": {"inputs": False, "outputs": False},
-                "database_query_data": False,
-                "queues": False,
-                "stack_frame_variables": {"mode": "denylist"},
-                "http_headers": {
-                    "request": {"mode": "denylist", "terms": user_headers},
-                },
-                "cookies": {"mode": "denylist", "terms": user_headers},
-                "url_query_params": {"mode": "denylist", "terms": user_headers},
-            },
-        )
     sentry_sdk.init(**sentry_config)
 
 

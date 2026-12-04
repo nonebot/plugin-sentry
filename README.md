@@ -48,11 +48,6 @@ _✨ 在 Sentry.io 上进行 NoneBot 服务日志查看、错误处理 ✨_
 
 ### Sentry SDK 3.x
 
-使用 SDK 3.x 时，请按其配置项更新此前传给 SDK 2.x 的自定义选项。
-例如，改用 `SENTRY_TRACES_SAMPLE_RATE` 设置追踪采样率，并去掉
-`SENTRY_ENABLE_TRACING`。原来的 `SENTRY_PROFILES_SAMPLE_RATE` 需迁移到
-`SENTRY_PROFILE_SESSION_SAMPLE_RATE`，并按需设置 `SENTRY_PROFILE_LIFECYCLE=trace`。
-请参阅 [Sentry SDK 迁移指南](https://docs.sentry.io/platforms/python/migration/2.x-to-3.x/)。
-
-插件继续将 Loguru 的错误日志作为错误事件上报，并限制 SDK 3.x 默认新增的数据采集。
-可以用 `SENTRY_DATA_COLLECTION` 显式指定采集规则。
+插件使用 Sentry SDK 3.x，并将 Loguru 的错误日志作为错误事件上报。
+数据采集规则遵循 SDK 默认值，可通过 `SENTRY_DATA_COLLECTION` 按需配置。
+升级时可参考 [Sentry SDK 迁移指南](https://docs.sentry.io/platforms/python/migration/2.x-to-3.x/) 更新自定义选项。
