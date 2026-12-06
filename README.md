@@ -45,3 +45,9 @@ _✨ 在 Sentry.io 上进行 NoneBot 服务日志查看、错误处理 ✨_
 配置项需要添加前缀 `SENTRY_`，所有参数以及具体含义参考: [Sentry Docs](https://docs.sentry.io/platforms/python/configuration/options/)
 
 所有以 `SENTRY_` 开头的配置项将会被自动读取。
+
+### Sentry SDK 3.x
+
+插件使用 Sentry SDK 3.x，并将 Loguru 的错误日志作为错误事件上报。
+数据采集规则遵循 SDK 默认值，可通过 `SENTRY_DATA_COLLECTION` 按需配置。
+升级时可参考 [Sentry SDK 迁移指南](https://docs.sentry.io/platforms/python/migration/2.x-to-3.x/) 更新自定义选项。

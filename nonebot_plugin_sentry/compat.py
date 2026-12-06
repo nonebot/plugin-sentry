@@ -19,5 +19,5 @@ else:
     def model_validator(*, mode: Literal["before", "after"] = "after"):
         return root_validator(pre=mode == "before", allow_reuse=True)
 
-    def field_validator(__field, *fields, mode: Literal["before", "after"] = "after"):
-        return validator(__field, *fields, pre=mode == "before", allow_reuse=True)
+    def field_validator(field, /, *fields, mode: Literal["before", "after"] = "after"):
+        return validator(field, *fields, pre=mode == "before", allow_reuse=True)

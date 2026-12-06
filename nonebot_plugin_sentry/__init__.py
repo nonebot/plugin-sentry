@@ -21,6 +21,8 @@ config = get_plugin_config(Config)
 
 def init_sentry(config: Config):
     sentry_config = {key[7:]: value for key, value in model_dump(config).items()}
+    if config.sentry_data_collection is None:
+        sentry_config.pop("data_collection")
     sentry_sdk.init(**sentry_config)
 
 
